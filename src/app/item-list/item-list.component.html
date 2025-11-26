@@ -1,0 +1,32 @@
+<h2>Shopping List</h2>
+
+<input
+  type="text"
+  [(ngModel)]="newItem"
+  placeholder="Enter a new item" />
+
+<button (click)="addItem()">Add</button>
+
+<p *ngIf="newItem">
+  You are typing: <strong>{{ newItem }}</strong>
+</p>
+
+<hr>
+
+<button (click)="toggleList()">
+  {{ showList ? 'Hide List' : 'Show List' }}
+</button>
+
+<p *ngIf="items.length === 0">
+  There are no items in the list yet.
+</p>
+
+<ul *ngIf="showList && items.length > 0">
+  <li *ngFor="let item of items; index as i">
+    {{ i + 1 }}. {{ item }}
+  </li>
+</ul>
+
+<p *ngIf="items.length > 3">
+  Wow! You already have more than 3 items in your shopping list.
+</p>
